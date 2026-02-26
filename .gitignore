@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.DS_Store
+
+apps/web/node_modules/
+apps/web/dist/
+apps/web/.env
+apps/web/*.tsbuildinfo
+
+apps/api/.env
+apps/api/api

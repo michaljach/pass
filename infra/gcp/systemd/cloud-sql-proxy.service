@@ -1,0 +1,21 @@
+[Unit]
+Description=Cloud SQL Auth Proxy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pass
+Group=pass
+EnvironmentFile=/etc/pass/cloud-sql-proxy.env
+ExecStart=/usr/local/bin/cloud-sql-proxy --port ${PROXY_PORT} ${INSTANCE_CONNECTION_NAME}
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log /run
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,23 @@
+[Unit]
+Description=Pass API
+After=network-online.target cloud-sql-proxy.service
+Wants=network-online.target cloud-sql-proxy.service
+
+[Service]
+Type=simple
+User=pass
+Group=pass
+WorkingDirectory=/opt/pass/apps/api
+EnvironmentFile=/etc/pass/pass-api.env
+ExecStart=/opt/pass/apps/api/api
+Restart=always
+RestartSec=2
+LimitNOFILE=65535
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log /run /opt/pass
+
+[Install]
+WantedBy=multi-user.target
