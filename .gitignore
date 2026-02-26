@@ -10,3 +10,5 @@ apps/web/*.tsbuildinfo
 
 apps/api/.env
 apps/api/api
+
+scripts/gcp/cloud-sql-proxy
